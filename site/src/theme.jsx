@@ -9,7 +9,7 @@ export const C = {
   line: 'var(--line)',
   tx: 'var(--tx)',
   mute: 'var(--mute)',
-  orchid: '#C084FC',
+  orchid: 'var(--acc-tx)',
   coral: '#FB923C',
 };
 

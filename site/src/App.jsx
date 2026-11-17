@@ -99,7 +99,7 @@ export default function App() {
         onHome={() => scrollToEl(document.body)}
       />
       <main id="main">
-        <Hero narrow={narrow} gutter={gutter} vw={w} onWork={go(work)} onContact={go(contact)} />
+        <Hero narrow={narrow} gutter={gutter} vw={w} onWork={go(work)} />
         <Frame ref={skills} g={gutter} top={narrow ? 72 : 120} id="skills">
           <SkillsBlock narrow={narrow} vw={w} />
         </Frame>
@@ -146,7 +146,7 @@ function useTheme() {
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#F7F5FB' : '#07051A');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#FAFAFA' : '#0B0B0F');
     try { sessionStorage.setItem('var-theme', theme); } catch { /* private mode */ }
   }, [theme]);
   return [theme, () => setTheme((t) => (t === 'light' ? 'dark' : 'light'))];
@@ -235,7 +235,7 @@ function Nav({ narrow, gutter, links, onContact, active, onHome }) {
         <div id="mobile-menu" className={`sheet ${open ? 'open' : ''}`} hidden={!open}>
           {all.map(([label, onTap], i) => (
             <button key={label} className={`sheet-link ${activeIdx === i ? 'on' : ''}`} onClick={pick(onTap)}>
-              <span style={ui(12, { c: C.coral, w: 600 })}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={ui(12, { c: C.mute, w: 600 })}>{String(i + 1).padStart(2, '0')}</span>
               <span style={disp(36)}>{label}</span>
               <Icon n="arrow_forward" s={20} c={C.mute} />
             </button>
@@ -354,131 +354,76 @@ function Cloud({ w = 200, label, id, glow = true }) {
 }
 
 // ── Hero ─────────────────────────────────────────────────────
-const HERO_WORDS = ['I', 'design,', 'build', 'and', 'ship'];
-
-function HeroStage({ compact }) {
+/** The live mednu.in site with the MedNU app in front of it. */
+function HeroShot({ compact }) {
   return (
-    <div className={`stage ${compact ? 'compact' : ''}`} aria-hidden="true">
-      <div className="stage-beam" />
-      <div className="podium">
-        <span className="pd pd-glow" />
-        <span className="pd pd-1" />
-        <span className="pd pd-2" />
-        <span className="pd pd-3" />
+    <div className={`shot ${compact ? 'compact' : ''}`}>
+      <div className="shot-browser">
+        <div className="shot-bar" aria-hidden="true">
+          <i /><i /><i />
+          <span className="shot-url">mednu.in</span>
+        </div>
+        <img src={desktopFull} alt="The mednu.in website" />
       </div>
-      <svg className="orbit orbit-back" viewBox="0 0 600 260">
-        <defs>
-          <linearGradient id="og" x1="0" x2="1">
-            <stop offset="0" stopColor="#A855F7" stopOpacity=".2" />
-            <stop offset=".5" stopColor="#C084FC" />
-            <stop offset="1" stopColor="#EC4899" stopOpacity=".5" />
-          </linearGradient>
-        </defs>
-        <path d="M20 130 A280 105 0 0 1 580 130" fill="none" stroke="url(#og)" strokeWidth="3" />
-      </svg>
-      <div className="stage-cloud">
-        <Cloud w={360} label="salesforce" id="hero" />
+      <div className="shot-phone" aria-hidden="true">
+        <PhoneFrame width={compact ? 150 : 200}>
+          <MedNuHome />
+        </PhoneFrame>
       </div>
-      <svg className="orbit orbit-front" viewBox="0 0 600 260">
-        <path d="M20 130 A280 105 0 0 0 580 130" fill="none" stroke="url(#og)" strokeWidth="3.5" />
-        <circle cx="560" cy="168" r="5" fill="#F0ABFC" />
-      </svg>
-      <div className="tile t1"><FlutterMark s={50} /></div>
-      <div className="tile t2"><Icon n="bolt" s={54} c="#E9D5FF" /></div>
-      <div className="tile t3"><FigmaMark s={48} /></div>
-      <div className="tile t4"><Icon n="code" s={48} c="#E9D5FF" /></div>
-      {[[8, 20], [30, 6], [62, 14], [88, 30], [16, 62], [94, 70], [48, 2], [76, 52]].map(([x, y], i) => (
-        <span key={i} className="star" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.4}s` }} />
-      ))}
     </div>
   );
 }
 
-function Hero({ narrow, gutter, vw, onWork, onContact }) {
-  const ref = useRef(null);
+function Hero({ narrow, gutter, vw, onWork }) {
   const twoCol = vw >= 1024;
-  // Pointer parallax on desktop only.
-  const move = (e) => {
-    if (!twoCol || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    ref.current.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-    ref.current.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-  };
   const builtWith = [
-    ['Salesforce', <Cloud key="c" w={46} id="mini" glow={false} />],
-    ['Flutter', <FlutterMark key="f" />],
-    ['Firebase', <FirebaseMark key="b" />],
-    ['Figma', <FigmaMark key="g" />],
+    ['Salesforce', <Cloud key="c" w={40} id="mini" glow={false} />],
+    ['Flutter', <FlutterMark key="f" s={22} />],
+    ['Firebase', <FirebaseMark key="b" s={22} />],
+    ['Figma', <FigmaMark key="g" s={22} />],
   ];
 
   return (
-    <header ref={ref} className="hero" onPointerMove={move}>
-      <div className="hero-bg" aria-hidden="true">
-        <span className="wave w1" />
-        <span className="wave w2" />
-        <span className="wave w3" />
-        <span className="wave w4" />
-        <div className="hero-grid" />
-      </div>
-      <div className="hero-inner" style={{ padding: `${narrow ? 120 : 150}px ${gutter}px ${narrow ? 56 : 72}px` }}>
+    <header className="hero">
+      <div className="hero-inner" style={{ padding: `${narrow ? 120 : 160}px ${gutter}px ${narrow ? 48 : 72}px` }}>
         <div className={`hero-cols ${twoCol ? 'two' : ''}`}>
           <div className="hero-copy">
-            <div className="pill intro" style={{ '--d': '0ms' }}>
-              <span className="pulse" aria-hidden="true" />
-              <span style={{ ...ui(narrow ? 13 : 15, { w: 500 }), color: undefined }}>
-                UI/UX&nbsp;&nbsp;·&nbsp;&nbsp;App Development&nbsp;&nbsp;·&nbsp;&nbsp;Salesforce
-              </span>
-            </div>
-            <div style={{ height: narrow ? 22 : 28 }} />
-            <p className="hello intro" style={{ '--d': '60ms' }}>
-              Hi, I&apos;m <strong className="grad-text">{FULL_NAME}</strong>
-            </p>
-            <div style={{ height: narrow ? 10 : 14 }} />
-            <h1 className="hero-title">
-              {HERO_WORDS.map((wd, i) => (
-                <span key={wd} className="word intro" style={{ '--d': `${120 + i * 60}ms` }}>
-                  {wd}
-                  {i < HERO_WORDS.length - 1 ? ' ' : ''}
-                </span>
-              ))}
-              <br />
-              <span className="grad-text hero-grad intro shimmer" style={{ '--d': '460ms' }}>digital products.</span>
-            </h1>
+            <p className="role intro">UI/UX design · App development · Salesforce</p>
             <div style={{ height: narrow ? 20 : 26 }} />
-            <p className="intro" style={{ ...ui(narrow ? 16 : 19, { c: C.mute, h: 1.6 }), maxWidth: 620, margin: 0, '--d': '560ms' }}>
-              UI/UX designer, Flutter app developer and Salesforce developer — taking ideas from first sketch to live product.
+            <p className="hello intro" style={{ '--d': '60ms' }}>
+              Hi, I&apos;m <strong>{FULL_NAME}</strong>.
             </p>
-            <div style={{ height: narrow ? 28 : 36 }} />
-            <div className="wrap intro" style={{ gap: 16, '--d': '660ms' }}>
-              <Btn label="View my work" onClick={onWork} grad icon="arrow_forward" />
-              <Btn label="Get in touch" onClick={onContact} outline icon="mail_outline" />
+            <div style={{ height: 12 }} />
+            <h1 className="hero-title intro" style={{ '--d': '120ms' }}>
+              I design and build apps, websites and Salesforce solutions.
+            </h1>
+            <div style={{ height: narrow ? 18 : 24 }} />
+            <p className="intro" style={{ ...ui(narrow ? 16 : 18, { c: C.mute, h: 1.6 }), maxWidth: 560, margin: 0, '--d': '180ms' }}>
+              UI/UX designer, Flutter developer and Salesforce developer. I take products from first sketch to
+              release, and I have shipped them to real users.
+            </p>
+            <div style={{ height: narrow ? 28 : 34 }} />
+            <div className="wrap intro" style={{ gap: 12, '--d': '240ms' }}>
+              <Btn label="View my work" onClick={onWork} icon="arrow_forward" />
               <Btn label="Resume" href={RESUME} outline icon="description" iconOutlined />
             </div>
-            <div style={{ height: narrow ? 32 : 48 }} />
-            <div className="built intro" style={{ '--d': '780ms' }}>
-              <span className="built-label" style={ui(14, { c: C.mute, w: 500 })}>Built with</span>
-              <span className="built-sep" aria-hidden="true" />
+            <div style={{ height: narrow ? 36 : 52 }} />
+            <div className="built intro" style={{ '--d': '300ms' }}>
+              <span className="built-label" style={ui(13, { c: C.mute, w: 500 })}>Tools I work with</span>
               <ul className="built-list">
                 {builtWith.map(([name, mark]) => (
                   <li key={name}>
                     {mark}
-                    <span style={ui(14.5, { w: 500 })}>{name}</span>
+                    <span style={ui(14, { w: 500 })}>{name}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-          <div className="hero-visual intro" style={{ '--d': '300ms' }}>
-            <HeroStage compact={!twoCol} />
+          <div className="hero-visual intro" style={{ '--d': '200ms' }}>
+            <HeroShot compact={!twoCol} />
           </div>
         </div>
-        {twoCol && (
-          <button className="scroll-cue intro" style={{ '--d': '1000ms' }} onClick={onWork}>
-            <span style={ui(14, { c: C.mute })}>Scroll to explore</span>
-            <span className="scroll-sep" aria-hidden="true" />
-            <span className="mouse" aria-hidden="true"><span /></span>
-          </button>
-        )}
       </div>
     </header>
   );
@@ -489,12 +434,11 @@ function Head({ eyebrow, title, sub, narrow }) {
   return (
     <div data-reveal="">
       <div>
-        <div className="eyebrow" style={ui(12, { c: C.orchid, w: 600, ls: 2.2 })}>
-          <span className="eyebrow-line" aria-hidden="true" />
+        <div className="eyebrow" style={ui(12.5, { c: C.orchid, w: 600, ls: 1.5 })}>
           {eyebrow.toUpperCase()}
         </div>
-        <div style={{ height: 16 }} />
-        <h2 tabIndex={-1} style={{ ...disp(narrow ? 40 : 72, C.tx, 1.02), margin: 0, whiteSpace: 'pre-line', outline: 'none' }}>
+        <div style={{ height: 12 }} />
+        <h2 tabIndex={-1} style={{ ...disp(narrow ? 38 : 60, C.tx, 1.08), margin: 0, whiteSpace: 'pre-line', outline: 'none' }}>
           {title}
         </h2>
         {sub && (
@@ -519,23 +463,19 @@ function SkillCard({ s, i, big }) {
       className={`card spot lift ${big ? 'bento-big' : ''}`}
       data-reveal=""
       {...spotlight}
-      style={{
-        '--d': `${i * 60}ms`, '--accent': accent, padding: big ? 36 : 28, borderRadius: 28,
-        background: `linear-gradient(var(--diag, 135deg), ${a(accent, big ? 0.16 : 0.1)} 0%, ${C.s1} 45%, ${C.s1} 100%)`,
-      }}
+      style={{ '--d': `${i * 60}ms`, padding: big ? 32 : 26, borderRadius: 16, background: C.s1 }}
     >
-      <span className="card-index" aria-hidden="true" style={{ color: a(accent, 0.12) }}>{`0${i + 1}`}</span>
-      <div className="skill-icon" style={{ background: a(accent, 0.14), border: `1px solid ${a(accent, 0.35)}` }}>
-        <Icon n={icon} c={accent} s={big ? 28 : 24} />
+      <div className="skill-icon">
+        <Icon n={icon} c={accent} s={22} />
       </div>
-      <div style={{ height: big ? 32 : 24 }} />
-      <h3 style={{ ...disp(big ? 52 : 36), margin: 0 }}>{title}</h3>
+      <div style={{ height: big ? 28 : 22 }} />
+      <h3 style={{ ...disp(big ? 40 : 30), margin: 0 }}>{title}</h3>
       <div style={{ height: 10 }} />
       <p style={{ ...ui(big ? 16.5 : 14.5, { c: C.mute, h: 1.55 }), margin: 0, maxWidth: 460 }}>{desc}</p>
       <div style={{ flex: 1, minHeight: 22 }} />
       <ul className="wrap tags" style={{ gap: 8 }}>
         {tags.map((tg) => (
-          <li key={tg} className="tag" style={{ ...ui(12.5, { h: 1.2 }), padding: '7px 12px' }}>{tg}</li>
+          <li key={tg} className="tag" style={{ ...ui(12.5, { h: 1.2 }), padding: '6px 11px', borderRadius: 8 }}>{tg}</li>
         ))}
       </ul>
     </article>
@@ -548,7 +488,7 @@ function SkillsBlock({ narrow, vw }) {
     <div>
       <Head eyebrow="What I do" title={'Three disciplines,\none pair of hands.'} narrow={narrow} />
       <div className={`bento cols-${cols}`}>
-        {SKILLS.map((s, i) => <SkillCard key={s[0]} s={s} i={i} big={i === 0 && cols > 1} />)}
+        {SKILLS.map((s, i) => <SkillCard key={s[0]} s={s} i={i} big={false} />)}
       </div>
     </div>
   );
@@ -624,12 +564,6 @@ function MedNuWork({ narrow }) {
       aria-labelledby={`mednu-tab-${current}`}
       style={{ display: 'grid', placeItems: 'center', width: '100%' }}
     >
-      <div
-        style={{
-          gridArea: '1 / 1', width: `min(${phoneW * 1.5}px, 100%)`, height: phoneW * 1.5,
-          background: 'radial-gradient(circle closest-side, rgba(139, 92, 246, .55), rgba(217, 70, 239, .18) 55%, transparent)',
-        }}
-      />
       {layers.map((l) => {
         const Screen = ITEMS[l.idx][2];
         return (
@@ -664,7 +598,7 @@ function MedNuWork({ narrow }) {
               className={`tab ${on ? 'on' : ''}`}
               onClick={() => show(k)}
             >
-              <span style={{ ...ui(12.5, { c: on ? C.coral : C.mute, w: 600, h: 1.6 }), width: 34, flexShrink: 0 }}>
+              <span style={{ ...ui(12.5, { c: on ? C.orchid : C.mute, w: 600, h: 1.6 }), width: 34, flexShrink: 0 }}>
                 {String(k + 1).padStart(2, '0')}
               </span>
               <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
@@ -702,18 +636,18 @@ function MedNuWork({ narrow }) {
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocusIn(false); }}
     >
       <Head
-        eyebrow="01 — Case study"
+        eyebrow="Case study"
         title="MedNU"
         narrow={narrow}
         sub="A family healthcare platform: patients book doctors, order medicines, call an ambulance and track every service, while providers run their work from a separate partner app. Designed and built end to end."
       />
       <ul className="wrap tags" style={{ gap: 10 }} data-reveal="">
         {['Flutter', 'Firebase', 'Patient app', 'Partner app (10 roles)', 'Web portal', 'Admin panel'].map((c) => (
-          <li key={c} className="tag" style={{ ...ui(13, { h: 1.2 }), padding: '8px 14px' }}>{c}</li>
+          <li key={c} className="tag" style={{ ...ui(13, { h: 1.2 }), padding: '7px 12px', borderRadius: 8 }}>{c}</li>
         ))}
       </ul>
       <div style={{ height: narrow ? 28 : 40 }} />
-      <div className="card showcase" data-reveal="" style={{ padding: narrow ? 18 : 36, borderRadius: 36, background: C.s1 }}>
+      <div className="card showcase" data-reveal="" style={{ padding: narrow ? 18 : 36, borderRadius: 18, background: C.s1 }}>
         {narrow ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             {phone}
@@ -747,7 +681,7 @@ function DesignTokens({ narrow }) {
     ['Ink', M.ink, '#33172C'],
   ];
   return (
-    <div className="card" data-reveal="" style={{ padding: narrow ? 20 : 28, borderRadius: 28, background: C.s1 }}>
+    <div className="card" data-reveal="" style={{ padding: narrow ? 20 : 28, borderRadius: 16, background: C.s1 }}>
       <div className="wrap" style={{ columnGap: 28, rowGap: 22, alignItems: 'center' }}>
         <span style={disp(28)}>Design system</span>
         {sw.map(([name, color, hex]) => (
@@ -792,7 +726,7 @@ function Websites({ narrow, gutter, vw }) {
           <div style={ui(14, { c: C.mute })}>{sub}</div>
         </div>
         <span style={{ width: 16, flexShrink: 0 }} />
-        <Btn label={`Visit ${name}`} href={`https://${url}`} icon="arrow_outward" />
+        <Btn label={`Visit ${name}`} href={`https://${url}`} outline icon="arrow_outward" />
       </div>
     </div>
   );
@@ -800,7 +734,7 @@ function Websites({ narrow, gutter, vw }) {
   return (
     <div>
       <Head
-        eyebrow="02 — Websites"
+        eyebrow="Websites"
         title="Live websites."
         narrow={narrow}
         sub="Production sites. Each preview scrolls on its own — hover to pause, click for a full-size view, or visit the real thing."
@@ -837,22 +771,22 @@ function FigmaCards({ narrow, vw }) {
       className="card spot lift figma-card"
       data-reveal=""
       {...spotlight}
-      style={{ padding: 18, borderRadius: 32, background: C.s1, minWidth: 0, '--accent': accent, '--d': `${i * 70}ms` }}
+      style={{ padding: 16, borderRadius: 18, background: C.s1, minWidth: 0, '--d': `${i * 70}ms` }}
     >
       <div className="art-zoom">
         <FigmaArt folder={folder} fallback={art} height={narrow ? 260 : 300} />
       </div>
       <div style={{ padding: '24px 10px 10px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <div style={ui(11.5, { c: accent, w: 600, ls: 2 })}>{`${idx} — DESIGN FILE`}</div>
+        <div style={ui(12, { c: C.mute, w: 600, ls: 1.2 })}>FIGMA FILE</div>
         <div style={{ height: 10 }} />
-        <h3 style={{ ...disp(narrow ? 40 : 48), margin: 0 }}>{title}</h3>
+        <h3 style={{ ...disp(narrow ? 36 : 40), margin: 0 }}>{title}</h3>
         <div style={{ height: 4 }} />
         <div style={ui(15, { w: 600 })}>{sub}</div>
         <div style={{ height: 12 }} />
         <p style={{ ...ui(14, { c: C.mute, h: 1.6 }), margin: 0 }}>{blurb}</p>
         <div style={{ flex: 1, minHeight: 22 }} />
         <div>
-          <Btn label="Open in Figma" href={url} icon="arrow_outward" />
+          <Btn label="Open in Figma" href={url} outline icon="arrow_outward" />
         </div>
       </div>
     </article>
@@ -883,13 +817,10 @@ function Process({ narrow, vw }) {
     <div>
       <Head eyebrow="Process" title={'From first sketch\nto shipped.'} narrow={narrow} />
       <ol className={`steps cols-${cols}`}>
-        {steps.map(([title, body, icon], i) => (
+        {steps.map(([title, body], i) => (
           <li key={title} className="step" data-reveal="" style={{ '--d': `${i * 90}ms` }}>
             <div className="step-top">
-              <span style={disp(44, C.orchid)}>{`0${i + 1}`}</span>
-              <span className="step-icon" aria-hidden="true">
-                <Icon n={icon} s={20} c={C.orchid} />
-              </span>
+              <span style={ui(13, { c: C.mute, w: 600 })}>{`0${i + 1}`}</span>
             </div>
             <div className="step-rule" aria-hidden="true"><span /></div>
             <div style={{ height: 18 }} />
@@ -905,7 +836,6 @@ function Process({ narrow, vw }) {
 
 // ── Contact ──────────────────────────────────────────────────
 function Contact({ narrow, onCopied }) {
-  const ref = useDiag();
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
@@ -916,23 +846,16 @@ function Contact({ narrow, onCopied }) {
   };
   return (
     <div
-      ref={ref}
-      className="card contact spot"
+      className="card contact"
       data-reveal=""
-      {...spotlight}
-      style={{
-        padding: narrow ? 28 : 72, borderRadius: 40, '--accent': C.orchid,
-        background: 'linear-gradient(var(--diag, 135deg), #2E1065, #120D2B 55%, #3B0A45)',
-      }}
+      style={{ padding: narrow ? 28 : 64, borderRadius: 20, background: C.s1 }}
     >
-      <div className="contact-orb" aria-hidden="true" />
       <div style={{ position: 'relative' }}>
-        <div className="eyebrow" style={ui(12, { c: C.orchid, w: 600, ls: 2.2 })}>
-          <span className="eyebrow-line" aria-hidden="true" />
-          LET&apos;S WORK TOGETHER
+        <div className="eyebrow" style={ui(12.5, { c: C.orchid, w: 600, ls: 1.5 })}>
+          CONTACT
         </div>
-        <div style={{ height: 18 }} />
-        <h2 tabIndex={-1} style={{ ...disp(narrow ? 44 : 96), margin: 0, whiteSpace: 'pre-line', outline: 'none' }}>
+        <div style={{ height: 12 }} />
+        <h2 tabIndex={-1} style={{ ...disp(narrow ? 38 : 64, C.tx, 1.08), margin: 0, whiteSpace: 'pre-line', outline: 'none' }}>
           {'Have a product\nworth building?'}
         </h2>
         <div style={{ height: narrow ? 28 : 44 }} />
