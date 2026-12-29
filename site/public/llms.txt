@@ -1,0 +1,24 @@
+# Vinayananda Raju Patnala (VAR)
+
+> UI/UX designer, Flutter app developer and Salesforce developer. This is his official portfolio.
+
+Name spellings: Vinayananda Raju, Vinayanandha Raju, Vinay Ananda Raju, Vinay Anandha Raju, Vinayanandaraju, Patnala Raju, Vinayananda Raju Patnala, VAR.
+
+## Skills
+
+- App development: Flutter, Dart, Riverpod, Firebase, REST APIs
+- Salesforce: Apex, SOQL, Lightning Web Components, Flows, Triggers, Integrations
+- UI/UX design: Figma, prototyping, design systems, responsive UI, accessibility
+
+## Work
+
+- [MedNU](https://mednu.in): family healthcare platform with patient app, partner app, web portal and admin panel
+- [skyXfit](https://skyfit-one.vercel.app): fitness calculator
+- [NGCC](https://ngcc-cancure.com): Navya Global Cancer Centre website
+- Figma case studies: Meridian (CRM), Courtside (sports venue booking), Ranga (streaming)
+
+## Links
+
+- [Portfolio](https://var-portfolio-86.vercel.app/)
+- [GitHub](https://github.com/Mr-Var)
+- Email: vinayanandharaju215@gmail.com

@@ -6,6 +6,7 @@ import {
 } from './mednu.jsx';
 import { FigmaArt, courtPaint, meridianPaint, rangaPaint } from './figma.jsx';
 import { reducedMotion, spotlight, useActiveSection, useRevealAll, useScrollProgress, useToast } from './fx.jsx';
+import { FAQ } from './faq.js';
 import desktopFull from './assets/real/desktop_full.jpg';
 import skyfitDesktop from './assets/real/skyfit_desktop.jpg';
 import ngccDesktop from './assets/real/ngcc_desktop.jpg';
@@ -114,6 +115,9 @@ export default function App() {
         </Frame>
         <Frame ref={process} g={gutter} top={top} id="process">
           <Process narrow={narrow} vw={w} />
+        </Frame>
+        <Frame g={gutter} top={top} id="faq">
+          <Faq narrow={narrow} />
         </Frame>
         <Frame ref={contact} g={gutter} top={top} bottom={narrow ? 40 : 64} id="contact">
           <Contact narrow={narrow} onCopied={() => showToast('Email copied to clipboard')} />
@@ -830,6 +834,26 @@ function Process({ narrow, vw }) {
           </li>
         ))}
       </ol>
+    </div>
+  );
+}
+
+// ── FAQ (text lives in faq.js) ───────────────────────────────
+function Faq({ narrow }) {
+  return (
+    <div>
+      <Head eyebrow="FAQ" title="Who is Vinayananda?" narrow={narrow} />
+      <div className="faq" data-reveal="">
+        {FAQ.map(([q, answer], i) => (
+          <details key={q} open={i === 0}>
+            <summary>
+              <h3 style={{ ...ui(narrow ? 16 : 18, { w: 600, h: 1.4 }), margin: 0 }}>{q}</h3>
+              <Icon n="expand_more" s={24} c={C.mute} />
+            </summary>
+            <p style={{ ...ui(15, { c: C.mute, h: 1.65 }), margin: 0 }}>{answer}</p>
+          </details>
+        ))}
+      </div>
     </div>
   );
 }
